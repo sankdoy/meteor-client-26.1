@@ -27,8 +27,23 @@ public class WMeteorButton extends WButton implements MeteorWidget {
             renderer.text(text, x + width / 2 - textWidth / 2, y + pad, theme.textColor.get(), false);
         }
         else {
-            double ts = theme.textHeight();
-            renderer.quad(x + width / 2 - ts / 2, y + pad, ts, ts, texture, theme.textColor.get());
+            String iconText = getFallbackIconText();
+            if (iconText != null) {
+                double w = theme.textWidth(iconText);
+                renderer.text(iconText, x + width / 2 - w / 2, y + pad, theme.textColor.get(), false);
+            }
+            else {
+                double ts = theme.textHeight();
+                renderer.quad(x + width / 2 - ts / 2, y + pad, ts, ts, texture, theme.textColor.get());
+            }
         }
+    }
+
+    protected String getFallbackIconText() {
+        if (texture == GuiRenderer.RESET) return "R";
+        if (texture == GuiRenderer.EDIT) return "E";
+        if (texture == GuiRenderer.COPY) return "C";
+        if (texture == GuiRenderer.PASTE) return "P";
+        return null;
     }
 }
